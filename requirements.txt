@@ -1,0 +1,6 @@
+reportlab
+matplotlib
+packaging
+bandit
+pip-audit
+# semgrep (Linux/macOS/WSL only)

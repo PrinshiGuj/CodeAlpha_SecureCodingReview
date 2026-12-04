@@ -1,0 +1,161 @@
+                    
+                    
+┌──────────────────┐
+│ 14 Code Findings │
+└──────────────────┘
+                     
+    target/app/app.py
+   ❯❯❱ rules.python.flask.security.dangerous-template-string
+          ❰❰ Blocking ❱❱
+          Found a template created with string formatting. This is susceptible to server-side template
+          injection and cross-site scripting attacks.                                                 
+                                                                                                      
+          103┆ template = '''<html>
+          104┆ <head>
+          105┆ <title>Error</title>
+          106┆ </head>
+          107┆ <body>
+          108┆ <h1>Oops that page doesn't exist!!</h1>
+          109┆ <h3>%s</h3>
+          110┆ </body>
+          111┆ </html>
+          112┆ ''' % request.url
+             [hid 2 additional lines, adjust with --max-lines-per-finding] 
+   
+    ❯❱ rules.python.django.security.injection.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally       
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a   
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates                     
+          (`django.shortcuts.render`) which will safely render HTML instead.                                 
+                                                                                                             
+          103┆ template = '''<html>
+          104┆ <head>
+          105┆ <title>Error</title>
+          106┆ </head>
+          107┆ <body>
+          108┆ <h1>Oops that page doesn't exist!!</h1>
+          109┆ <h3>%s</h3>
+          110┆ </body>
+          111┆ </html>
+          112┆ ''' % request.url
+   
+    ❯❱ rules.python.flask.security.injection.raw-html-format
+          ❰❰ Blocking ❱❱
+          Detected user input flowing into a manually constructed HTML string. You may be accidentally       
+          bypassing secure methods of rendering HTML by manually constructing HTML and this could create a   
+          cross-site scripting vulnerability, which could let attackers steal sensitive user data. To be sure
+          this is safe, check that the HTML is rendered safely. Otherwise, use templates                     
+          (`flask.render_template`) which will safely render HTML instead.                                   
+                                                                                                             
+          103┆ template = '''<html>
+          104┆ <head>
+          105┆ <title>Error</title>
+          106┆ </head>
+          107┆ <body>
+          108┆ <h1>Oops that page doesn't exist!!</h1>
+          109┆ <h3>%s</h3>
+          110┆ </body>
+          111┆ </html>
+          112┆ ''' % request.url
+   
+    ❯❱ rules.python.flask.security.audit.render-template-string
+          ❰❰ Blocking ❱❱
+          Found a template created with string formatting. This is susceptible to server-side template
+          injection and cross-site scripting attacks.                                                 
+                                                                                                      
+          114┆ return render_template_string(template, dir = dir, help = help, locals = locals),404
+   
+    ❯❱ rules.python.lang.security.insecure-hash-algorithm-md5
+          ❰❰ Blocking ❱❱
+          Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is
+          therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.               
+                                                                                                         
+          141┆ hash_pass = hashlib.md5(password).hexdigest()
+   
+    ❯❱ rules.python.lang.security.audit.md5-used-as-password
+          ❰❰ Blocking ❱❱
+          It looks like MD5 is used as a password hash. MD5 is not considered a secure password hash because  
+          it can be cracked by an attacker in a short amount of time. Use a suitable password hashing function
+          such as scrypt. You can use `hashlib.scrypt`.                                                       
+                                                                                                              
+          141┆ hash_pass = hashlib.md5(password).hexdigest()
+   
+   ❯❯❱ rules.python.django.security.injection.tainted-sql-string
+          ❰❰ Blocking ❱❱
+          Detected user input used to manually construct a SQL string. This is usually bad practice because 
+          manual construction could accidentally result in a SQL injection. An attacker could use a SQL     
+          injection to steal or modify contents of the database. Instead, use a parameterized query which is
+          available by default in most database engines. Alternatively, consider using the Django object-   
+          relational mappers (ORM) instead of raw SQL queries.                                              
+                                                                                                            
+          261┆ str_query = "SELECT first_name, last_name, username FROM customer WHERE username = '%s';" %
+               search_term                                                                                
+   
+   ❯❯❱ rules.python.flask.security.injection.tainted-sql-string
+          ❰❰ Blocking ❱❱
+          Detected user input used to manually construct a SQL string. This is usually bad practice because 
+          manual construction could accidentally result in a SQL injection. An attacker could use a SQL     
+          injection to steal or modify contents of the database. Instead, use a parameterized query which is
+          available by default in most database engines. Alternatively, consider using an object-relational 
+          mapper (ORM) such as SQLAlchemy which will protect your queries.                                  
+                                                                                                            
+          261┆ str_query = "SELECT first_name, last_name, username FROM customer WHERE username = '%s';" %
+               search_term                                                                                
+   
+    ❯❱ rules.python.lang.security.audit.formatted-sql-query
+          ❰❰ Blocking ❱❱
+          Detected possible formatted SQL query. Use parameterized queries instead.
+                                                                                   
+          265┆ search_query = db.engine.execute(str_query)
+   
+   ❯❯❱ rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query
+          ❰❰ Blocking ❱❱
+          Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL
+          Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy      
+          provides TextualSQL to easily used prepared statement with named parameters. For complex SQL        
+          composition, use SQL Expression Language or Schema Definition Language. In most cases, SQLAlchemy   
+          ORM will be a better option.                                                                        
+                                                                                                              
+          265┆ search_query = db.engine.execute(str_query)
+   
+   ❯❯❱ rules.python.flask.security.dangerous-template-string
+          ❰❰ Blocking ❱❱
+          Found a template created with string formatting. This is susceptible to server-side template
+          injection and cross-site scripting attacks.                                                 
+                                                                                                      
+          271┆ template = '''<html>
+          272┆     <head>
+          273┆     <title>Error</title>
+          274┆     </head>
+          275┆     <body>
+          276┆     <h1>Oops Error Occurred</h1>
+          277┆     <h3>%s</h3>
+          278┆     </body>
+          279┆     </html>
+          280┆     ''' % str(e)
+             [hid 1 additional lines, adjust with --max-lines-per-finding] 
+   
+    ❯❱ rules.python.flask.security.audit.render-template-string
+          ❰❰ Blocking ❱❱
+          Found a template created with string formatting. This is susceptible to server-side template
+          injection and cross-site scripting attacks.                                                 
+                                                                                                      
+          281┆ return render_template_string(template, dir=dir, help=help, locals=locals), 404
+   
+    ❯❱ rules.python.lang.best-practice.unspecified-open-encoding
+          ❰❰ Blocking ❱❱
+          Missing 'encoding' parameter. 'open()' uses device locale encodings by default, corrupting files    
+          with special characters. Specify the encoding to ensure cross-platform support when opening files in
+          text mode (e.g. encoding="utf-8").                                                                  
+                                                                                                              
+          326┆ with open(file_path, 'r') as yfile:
+   
+   ❯❯❱ rules.python.flask.security.insecure-deserialization
+          ❰❰ Blocking ❱❱
+          Detected the use of an insecure deserialization library in a Flask route. These libraries are prone
+          to code execution vulnerabilities. Ensure user data does not enter this function. To fix this, try 
+          to avoid serializing whole objects. Consider instead using a serializer such as JSON.              
+                                                                                                             
+          329┆ ydata = yaml.load(y)
